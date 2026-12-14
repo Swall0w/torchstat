@@ -56,7 +56,7 @@ def report_format(collected_nodes):
     # Add Total row
     total_df = pd.Series([total_parameters_quantity, total_memory,
                           total_operation_quantity, total_flops,
-                          total_duration, mread, mwrite, total_memrw],
+                          total_duration, total_mread, total_mwrite, total_memrw],
                          index=['params', 'memory(MB)', 'MAdd', 'Flops', 'duration[%]',
                                 'MemRead(B)', 'MemWrite(B)', 'MemR+W(B)'],
                          name='total')
