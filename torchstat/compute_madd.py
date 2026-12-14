@@ -120,7 +120,7 @@ def compute_Linear_madd(module, inp, out):
     num_out_features = out.size()[1]
 
     mul = num_in_features
-    add = num_in_features - 1
+    add = num_in_features - 1 + (0 if module.bias is None else 1)
     return num_out_features * (mul + add)
 
 

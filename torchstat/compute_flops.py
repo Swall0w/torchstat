@@ -78,7 +78,10 @@ def compute_Linear_flops(module, inp, out):
     assert isinstance(module, nn.Linear)
     assert len(inp.size()) == 2 and len(out.size()) == 2
     batch_size = inp.size()[0]
-    return batch_size * inp.size()[1] * out.size()[1]
+    bias_flops = 0
+    if module.bias is not None:
+        bias_flops = batch_size * out.size()[1]
+    return batch_size * inp.size()[1] * out.size()[1] + bias_flops
 
 def compute_Upsample_flops(module, inp, out):
     assert isinstance(module, nn.Upsample)
